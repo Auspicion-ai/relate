@@ -233,9 +233,15 @@ pub const KNOWN_FUNCTIONS: &[&str] = &[
 ///   (ADR-0542's admission class): user-writable and callable in every
 ///   build, but not in the Cypher-25 corpus, so never a `SHOW FUNCTIONS`
 ///   row.
+/// - `octet_length` -- the string byte length `octet_length(s)`, the second
+///   member of ADR-0542's class (ADR-0811): user-writable and callable in
+///   every build, but not in the Cypher-25 corpus, so never a `SHOW
+///   FUNCTIONS` row. Its executor dispatch row and planner arity row were
+///   already in the tree; this list is what makes the name bindable.
 pub(crate) const UNADVERTISED_FUNCTIONS: &[&str] = &[
     "bar",
     "graph.byname",
+    "octet_length",
     "string.interp",
     "trim_spec",
     "trim_leading",
@@ -433,6 +439,16 @@ mod tests {
         assert!(is_known_function("bar"));
         assert!(!KNOWN_FUNCTIONS.contains(&"bar"));
         assert!(UNADVERTISED_FUNCTIONS.contains(&"bar"));
+    }
+
+    /// `octet_length` joined the engine-only admission class (ADR-0811):
+    /// binder-known, never advertised, and therefore never a `SHOW
+    /// FUNCTIONS` row.
+    #[test]
+    fn octet_length_binds_but_is_not_advertised() {
+        assert!(is_known_function("octet_length"));
+        assert!(!KNOWN_FUNCTIONS.contains(&"octet_length"));
+        assert!(UNADVERTISED_FUNCTIONS.contains(&"octet_length"));
     }
 
     #[test]

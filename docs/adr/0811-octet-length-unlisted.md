@@ -5,7 +5,7 @@ claim: 1598be12c273e1527f98318579a348270d4083ad
 date: 2026-12-28
 deciders: the maintainers
 name: 0811-octet-length-unlisted
-status: proposed
+status: accepted
 tags:
   - cypher
   - functions

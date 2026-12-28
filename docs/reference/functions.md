@@ -479,4 +479,18 @@ RETURN bar(5, 0, 10, 10) AS half   // '█████'
 RETURN bar(1.25, 0, 10, 4) AS part // '▌'
 ```
 
+### `octet_length(s)`
+
+Returns the length of the string `s` in UTF-8 **bytes** — the byte count, not
+the character count `char_length(s)` reports. `s` must be a STRING: a `null`
+argument returns `null`, any other argument is a type error
+(`octet_length() needs a string`), and a call with more or fewer arguments is
+an `InvalidNumberOfArguments` error. The result is an INTEGER no larger than
+the argument's own byte length, and the value is deterministic.
+
+```cypher
+RETURN octet_length('abc') AS ascii  // 3
+RETURN octet_length('é')   AS accent // 2
+```
+
 See the [Cypher Syntax reference](./cypher-syntax.md#neo4j--gql-extensions) for the full extended surface.

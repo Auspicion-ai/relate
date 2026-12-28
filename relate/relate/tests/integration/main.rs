@@ -142,6 +142,7 @@ mod nested_aggregate_validation;
 mod not_parenthesized_operand;
 mod notifications;
 mod number_literal_chain_regroup;
+mod octet_length_function;
 mod ontology_file_open_tail;
 mod order_by_id_scan_order;
 mod order_by_top_k_bounds;
